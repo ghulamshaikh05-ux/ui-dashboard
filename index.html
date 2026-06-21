@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+display:flex;
+background:#f4f6f9;
+transition:.3s;
+}
+
+body.dark{
+background:#1e1e2f;
+color:white;
+}
+
+.sidebar{
+width:250px;
+height:100vh;
+background:#2c3e50;
+color:white;
+position:fixed;
+padding:20px;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+margin-bottom:30px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar ul li{
+padding:15px;
+margin:10px 0;
+cursor:pointer;
+border-radius:8px;
+}
+
+.sidebar ul li:hover{
+background:#34495e;
+}
+
+.main{
+margin-left:250px;
+width:100%;
+padding:20px;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.toggle-btn{
+padding:10px 15px;
+border:none;
+background:#3498db;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 5px rgba(0,0,0,.1);
+}
+
+.dark .card{
+background:#2a2a3d;
+}
+
+.card h3{
+font-size:18px;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:24px;
+font-weight:bold;
+}
+
+.chart-section{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 5px rgba(0,0,0,.1);
+}
+
+.dark .chart-section{
+background:#2a2a3d;
+}
+
+.chart{
+display:flex;
+align-items:flex-end;
+height:250px;
+gap:15px;
+margin-top:20px;
+}
+
+.bar{
+width:50px;
+background:#3498db;
+border-radius:5px 5px 0 0;
+text-align:center;
+color:white;
+}
+
+@media(max-width:768px){
+
+.sidebar{
+width:70px;
+}
+
+.sidebar .text{
+display:none;
+}
+
+.main{
+margin-left:70px;
+}
+
+.topbar{
+flex-direction:column;
+gap:15px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<div class="logo">Admin</div>
+
+<ul>
+<li><i class="fas fa-home"></i> <span class="text">Dashboard</span></li>
+<li><i class="fas fa-users"></i> <span class="text">Users</span></li>
+<li><i class="fas fa-chart-line"></i> <span class="text">Analytics</span></li>
+<li><i class="fas fa-cog"></i> <span class="text">Settings</span></li>
+</ul>
+</div>
+
+<div class="main">
+
+<div class="topbar">
+<h2>Dashboard Overview</h2>
+<button class="toggle-btn" onclick="toggleTheme()">
+Dark / Light
+</button>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Users</h3>
+<p>1,250</p>
+</div>
+
+<div class="card">
+<h3>Revenue</h3>
+<p>$12,500</p>
+</div>
+
+<div class="card">
+<h3>Orders</h3>
+<p>845</p>
+</div>
+
+<div class="card">
+<h3>Visitors</h3>
+<p>5,420</p>
+</div>
+
+</div>
+
+<div class="chart-section">
+<h2>Monthly Analytics</h2>
+
+<div class="chart">
+
+<div class="bar" style="height:120px;">Jan</div>
+
+<div class="bar" style="height:180px;">Feb</div>
+
+<div class="bar" style="height:90px;">Mar</div>
+
+<div class="bar" style="height:220px;">Apr</div>
+
+<div class="bar" style="height:160px;">May</div>
+
+<div class="bar" style="height:240px;">Jun</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
